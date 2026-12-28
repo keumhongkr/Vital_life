@@ -2,8 +2,16 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="9가지 활력 기준" />
   <title>9가지 활력 기준 체크리스트</title>
+  <!-- SVG App Icon (Data URI) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f766e'/%3E%3Ccircle cx='256' cy='256' r='160' fill='none' stroke='%23ccfbf1' stroke-width='26' opacity='0.35'/%3E%3Ctext x='256' y='305' font-family='sans-serif' font-size='180' font-weight='900' fill='%23ffffff' text-anchor='middle'%3E9%3C/text%3E%3Cpath d='M328 164l24 24 44-44' fill='none' stroke='%235eead4' stroke-width='28' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f766e'/%3E%3Ccircle cx='256' cy='256' r='160' fill='none' stroke='%23ccfbf1' stroke-width='26' opacity='0.35'/%3E%3Ctext x='256' y='305' font-family='sans-serif' font-size='180' font-weight='900' fill='%23ffffff' text-anchor='middle'%3E9%3C/text%3E%3Cpath d='M328 164l24 24 44-44' fill='none' stroke='%235eead4' stroke-width='28' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.json" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -47,15 +55,17 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand h1 { font-size: 1.2rem; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
-    .brand p { font-size: 0.8rem; color: var(--muted); }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .app-icon-sm { width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0; }
+    .brand h1 { font-size: 1.15rem; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+    .brand p { font-size: 0.78rem; color: var(--muted); }
     .btn {
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
       padding: 7px 12px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
@@ -67,10 +77,24 @@
       color: #fff;
     }
     .btn-primary:hover { background: var(--primary-hover); }
+    .install-banner {
+      background: var(--primary-soft);
+      border: 1px solid #99f6e4;
+      color: #115e59;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 12px 0 0;
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .tabs {
       display: flex;
       gap: 8px;
-      margin: 16px 0;
+      margin: 14px 0;
       background: #e2e8f0;
       padding: 4px;
       border-radius: 10px;
@@ -310,8 +334,16 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <h1>9가지 활력 기준 체크리스트</h1>
-        <p>매일 기록 · 주간/월간 점검 · 원문 경고 문구 수록</p>
+        <svg class="app-icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+          <rect width="512" height="512" rx="112" fill="#0f766e"/>
+          <circle cx="256" cy="256" r="160" fill="none" stroke="#ccfbf1" stroke-width="26" opacity="0.35"/>
+          <text x="256" y="315" font-family="sans-serif" font-size="195" font-weight="900" fill="#ffffff" text-anchor="middle">9</text>
+          <path d="M326 164l24 24 44-44" fill="none" stroke="#5eead4" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>9가지 활력 기준 체크리스트</h1>
+          <p>매일 기록 · 주간/월간 점검 · 원문 경고 문구 수록</p>
+        </div>
       </div>
       <div style="display:flex; gap:8px;">
         <button class="btn" id="btnToggleWarn">경고 문구 접기</button>
@@ -321,6 +353,11 @@
   </header>
 
   <main class="container">
+    <div class="install-banner" id="installBanner">
+      <span><strong>앱으로 설치하기:</strong> 브라우저 메뉴에서 <b>[홈 화면에 추가]</b> 또는 <b>[앱 설치]</b>를 누르면 바탕화면에 아이콘이 생성됩니다.</span>
+      <button class="btn btn-primary hidden" id="btnInstallPwa">지금 설치</button>
+    </div>
+
     <div class="tabs">
       <button class="tab-btn active" data-tab="daily">오늘 체크</button>
       <button class="tab-btn" data-tab="weekly">주간 표</button>
@@ -462,7 +499,7 @@
         warnTitle: "3. 근육을 쓰지 않는 만성 좌식 생활",
         shortTitle: "근육 사용 (탈좌식)",
         action: "1시간마다 일어나 스트레칭 + 근력·걷기 운동 실천",
-        warnText: "근육이 빠지는 현상(근감소증)은 몸에 "이제 더 이상 뼈조차 지탱할 필요가 없다"는 위험 신호를 보내는 것과 같습니다. 움직임을 멈춘 몸은 결국 빠르게 녹슬고 무너집니다."
+        warnText: "근육이 빠지는 현상(근감소증)은 몸에 \"이제 더 이상 뼈조차 지탱할 필요가 없다\"는 위험 신호를 보내는 것과 같습니다. 움직임을 멈춘 몸은 결국 빠르게 녹슬고 무너집니다."
       },
       {
         id: 4,
@@ -529,11 +566,11 @@
       const y = d.getFullYear();
       const m = String(d.getMonth() + 1).padStart(2, "0");
       const day = String(d.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
+      return y + "-" + m + "-" + day;
     }
     function parseDate(str) {
-      const [y, m, d] = str.split("-").map(Number);
-      return new Date(y, m - 1, d);
+      const parts = str.split("-").map(Number);
+      return new Date(parts[0], parts[1] - 1, parts[2]);
     }
     function scoreOf(val) {
       if (val === "O") return 1;
@@ -558,7 +595,9 @@
       document.getElementById("view-daily").classList.toggle("hidden", currentTab !== "daily");
       document.getElementById("view-weekly").classList.toggle("hidden", currentTab !== "weekly");
       document.getElementById("view-monthly").classList.toggle("hidden", currentTab !== "monthly");
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === currentTab));
+      document.querySelectorAll(".tab-btn").forEach(function(b) {
+        b.classList.toggle("active", b.dataset.tab === currentTab);
+      });
       document.getElementById("btnToggleWarn").textContent = showWarnings ? "경고 문구 접기" : "경고 문구 펼치기";
       if (currentTab === "daily") renderDaily();
       if (currentTab === "weekly") renderWeekly();
@@ -568,37 +607,36 @@
     function renderDaily() {
       const d = parseDate(selectedDate);
       const days = ["일","월","화","수","목","금","토"];
-      document.getElementById("dailyDateLabel").textContent = `${selectedDate} (${days[d.getDay()]})`;
+      document.getElementById("dailyDateLabel").textContent = selectedDate + " (" + days[d.getDay()] + ")";
 
       const dayData = state.checks[selectedDate] || {};
       let total = 0;
       const list = document.getElementById("dailyItemsList");
       list.innerHTML = "";
 
-      ITEMS.forEach(item => {
+      ITEMS.forEach(function(item) {
         const val = dayData[item.id] || "";
         total += scoreOf(val);
         const card = document.createElement("div");
         card.className = "item-card";
-        card.innerHTML = `
-          <div class="item-top">
-            <div style="flex:1; min-width:220px;">
-              <div class="item-title"><span class="item-num">${item.id}</span>${item.shortTitle}</div>
-              <div class="item-action">실천: ${item.action}</div>
-            </div>
-            <div class="status-group">
-              <button class="s-btn ${val==="O"?"active-o":""}" data-id="${item.id}" data-val="O">O</button>
-              <button class="s-btn ${val==="T"?"active-t":""}" data-id="${item.id}" data-val="T">△</button>
-              <button class="s-btn ${val==="X"?"active-x":""}" data-id="${item.id}" data-val="X">X</button>
-            </div>
-          </div>
-          ${showWarnings ? `<div class="warning-box"><strong>${item.warnTitle}</strong>${item.warnText}</div>` : ""}
-        `;
+        card.innerHTML =
+          '<div class="item-top">' +
+            '<div style="flex:1; min-width:220px;">' +
+              '<div class="item-title"><span class="item-num">' + item.id + '</span>' + item.shortTitle + '</div>' +
+              '<div class="item-action">실천: ' + item.action + '</div>' +
+            '</div>' +
+            '<div class="status-group">' +
+              '<button class="s-btn ' + (val === "O" ? "active-o" : "") + '" data-id="' + item.id + '" data-val="O">O</button>' +
+              '<button class="s-btn ' + (val === "T" ? "active-t" : "") + '" data-id="' + item.id + '" data-val="T">△</button>' +
+              '<button class="s-btn ' + (val === "X" ? "active-x" : "") + '" data-id="' + item.id + '" data-val="X">X</button>' +
+            '</div>' +
+          '</div>' +
+          (showWarnings ? '<div class="warning-box"><strong>' + item.warnTitle + '</strong>' + item.warnText + '</div>' : '');
         list.appendChild(card);
       });
 
-      list.querySelectorAll(".s-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
+      list.querySelectorAll(".s-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
           const id = btn.dataset.id;
           const val = btn.dataset.val;
           if (!state.checks[selectedDate]) state.checks[selectedDate] = {};
@@ -609,9 +647,9 @@
       });
 
       const pct = Math.round((total / 9) * 100);
-      document.getElementById("dailyScoreText").textContent = `오늘 점수: ${total} / 9점`;
-      document.getElementById("dailyPercentText").textContent = `달성률 ${pct}%`;
-      document.getElementById("dailyProgressFill").style.width = `${pct}%`;
+      document.getElementById("dailyScoreText").textContent = "오늘 점수: " + total + " / 9점";
+      document.getElementById("dailyPercentText").textContent = "달성률 " + pct + "%";
+      document.getElementById("dailyProgressFill").style.width = pct + "%";
       document.getElementById("dailyMemo").value = state.memos[selectedDate] || "";
     }
 
@@ -623,36 +661,36 @@
         d.setDate(start.getDate() + i);
         dates.push(toDateStr(d));
       }
-      document.getElementById("weeklyRangeLabel").textContent = `${dates[0].slice(5)} ~ ${dates[6].slice(5)}`;
+      document.getElementById("weeklyRangeLabel").textContent = dates[0].slice(5) + " ~ " + dates[6].slice(5);
 
       const tbody = document.getElementById("weeklyTableBody");
       tbody.innerHTML = "";
       const dayTotals = [0,0,0,0,0,0,0];
       let grandTotal = 0;
 
-      ITEMS.forEach(item => {
+      ITEMS.forEach(function(item) {
         const tr = document.createElement("tr");
         let rowSum = 0;
-        let tds = `<td class="left"><strong>${item.id}. ${item.shortTitle}</strong><button class="info-btn" data-info="${item.id}" title="원문 경고 보기">i</button></td>`;
-        dates.forEach((dt, idx) => {
+        let tds = '<td class="left"><strong>' + item.id + '. ' + item.shortTitle + '</strong><button class="info-btn" data-info="' + item.id + '" title="원문 경고 보기">i</button></td>';
+        dates.forEach(function(dt, idx) {
           const val = (state.checks[dt] && state.checks[dt][item.id]) || "";
           const sc = scoreOf(val);
           rowSum += sc;
           dayTotals[idx] += sc;
           const cls = val === "O" ? "cell-o" : val === "T" ? "cell-t" : val === "X" ? "cell-x" : "";
-          tds += `<td><button class="cell-btn ${cls}" data-dt="${dt}" data-id="${item.id}">${labelOf(val)}</button></td>`;
+          tds += '<td><button class="cell-btn ' + cls + '" data-dt="' + dt + '" data-id="' + item.id + '">' + labelOf(val) + '</button></td>';
         });
         grandTotal += rowSum;
-        tds += `<td><strong>${rowSum} / 7</strong></td>`;
+        tds += '<td><strong>' + rowSum + ' / 7</strong></td>';
         tr.innerHTML = tds;
         tbody.appendChild(tr);
       });
 
       const tfoot = document.getElementById("weeklyTableFoot");
-      tfoot.innerHTML = `<tr class="tfoot-row"><td class="left">요일별 합계</td>${dayTotals.map(t => `<td>${t}</td>`).join("")}<td>${grandTotal} / 63</td></tr>`;
+      tfoot.innerHTML = '<tr class="tfoot-row"><td class="left">요일별 합계</td>' + dayTotals.map(function(t) { return '<td>' + t + '</td>'; }).join("") + '<td>' + grandTotal + ' / 63</td></tr>';
 
-      tbody.querySelectorAll(".cell-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
+      tbody.querySelectorAll(".cell-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
           const dt = btn.dataset.dt;
           const id = btn.dataset.id;
           if (!state.checks[dt]) state.checks[dt] = {};
@@ -664,26 +702,27 @@
         });
       });
 
-      tbody.querySelectorAll(".info-btn").forEach(btn => {
-        btn.addEventListener("click", () => openModal(Number(btn.dataset.info)));
+      tbody.querySelectorAll(".info-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() { openModal(Number(btn.dataset.info)); });
       });
     }
 
     function renderMonthly() {
-      const [y, m] = selectedMonth.split("-").map(Number);
+      const ym = selectedMonth.split("-").map(Number);
+      const y = ym[0], m = ym[1];
       const daysInMonth = new Date(y, m, 0).getDate();
-      document.getElementById("monthlyLabel").textContent = `${y}년 ${m}월`;
+      document.getElementById("monthlyLabel").textContent = y + "년 " + m + "월";
 
       const tbody = document.getElementById("monthlyTableBody");
       tbody.innerHTML = "";
       let grandTotal = 0;
       const maxTotal = daysInMonth * 9;
 
-      ITEMS.forEach(item => {
+      ITEMS.forEach(function(item) {
         const weeks = [0,0,0,0,0];
         let sum = 0;
         for (let day = 1; day <= daysInMonth; day++) {
-          const dt = `${selectedMonth}-${String(day).padStart(2, "0")}`;
+          const dt = selectedMonth + "-" + String(day).padStart(2, "0");
           const val = (state.checks[dt] && state.checks[dt][item.id]) || "";
           const sc = scoreOf(val);
           const wIdx = Math.min(4, Math.floor((day - 1) / 7));
@@ -692,56 +731,54 @@
         }
         grandTotal += sum;
         const pct = Math.round((sum / daysInMonth) * 100);
-        const noteKey = `${selectedMonth}_${item.id}`;
+        const noteKey = selectedMonth + "_" + item.id;
         const noteVal = state.monthlyNotes[noteKey] || "";
 
         const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td class="left"><strong>${item.id}. ${item.shortTitle}</strong></td>
-          <td>${weeks[0]}</td><td>${weeks[1]}</td><td>${weeks[2]}</td><td>${weeks[3]}</td><td>${weeks[4]}</td>
-          <td><strong>${sum}</strong></td>
-          <td>${pct}%</td>
-          <td class="left"><input type="text" data-note="${noteKey}" value="${noteVal.replace(/"/g, '&quot;')}" placeholder="한 줄 회고..." /></td>
-        `;
+        tr.innerHTML =
+          '<td class="left"><strong>' + item.id + '. ' + item.shortTitle + '</strong></td>' +
+          '<td>' + weeks[0] + '</td><td>' + weeks[1] + '</td><td>' + weeks[2] + '</td><td>' + weeks[3] + '</td><td>' + weeks[4] + '</td>' +
+          '<td><strong>' + sum + '</strong></td>' +
+          '<td>' + pct + '%</td>' +
+          '<td class="left"><input type="text" data-note="' + noteKey + '" value="' + noteVal.replace(/"/g, '&quot;') + '" placeholder="한 줄 회고..." /></td>';
         tbody.appendChild(tr);
       });
 
-      tbody.querySelectorAll("input[data-note]").forEach(inp => {
-        inp.addEventListener("input", () => {
+      tbody.querySelectorAll("input[data-note]").forEach(function(inp) {
+        inp.addEventListener("input", function() {
           state.monthlyNotes[inp.dataset.note] = inp.value;
           saveState();
         });
       });
 
       const pct = maxTotal ? Math.round((grandTotal / maxTotal) * 100) : 0;
-      document.getElementById("monthlyScoreText").textContent = `월간 총점: ${grandTotal} / ${maxTotal}점`;
-      document.getElementById("monthlyPercentText").textContent = `달성률 ${pct}%`;
-      document.getElementById("monthlyProgressFill").style.width = `${pct}%`;
+      document.getElementById("monthlyScoreText").textContent = "월간 총점: " + grandTotal + " / " + maxTotal + "점";
+      document.getElementById("monthlyPercentText").textContent = "달성률 " + pct + "%";
+      document.getElementById("monthlyProgressFill").style.width = pct + "%";
 
       const badge = document.getElementById("monthlyGuideBadge");
-      if (pct >= 80) badge.innerHTML = `<span class="badge badge-good">우수 (활력 유지 탁월)</span>`;
-      else if (pct >= 50) badge.innerHTML = `<span class="badge badge-mid">양호 (하위 1~2개 집중)</span>`;
-      else badge.innerHTML = `<span class="badge badge-low">집중 회복 필요 (3·4·6번 우선)</span>`;
+      if (pct >= 80) badge.innerHTML = '<span class="badge badge-good">우수 (활력 유지 탁월)</span>';
+      else if (pct >= 50) badge.innerHTML = '<span class="badge badge-mid">양호 (하위 1~2개 집중)</span>';
+      else badge.innerHTML = '<span class="badge badge-low">집중 회복 필요 (3·4·6번 우선)</span>';
 
       const acc = document.getElementById("warningAccordion");
       acc.innerHTML = "";
-      ITEMS.forEach(item => {
+      ITEMS.forEach(function(item) {
         const div = document.createElement("div");
         div.className = "accordion-item";
-        div.innerHTML = `
-          <button class="accordion-head"><span>${item.warnTitle}</span><span>▼</span></button>
-          <div class="accordion-body">
-            <p style="margin-bottom:6px;">${item.warnText}</p>
-            <div style="color:#0f766e; font-weight:600;">실천: ${item.action}</div>
-          </div>
-        `;
-        div.querySelector(".accordion-head").addEventListener("click", () => div.classList.toggle("open"));
+        div.innerHTML =
+          '<button class="accordion-head"><span>' + item.warnTitle + '</span><span>▼</span></button>' +
+          '<div class="accordion-body">' +
+            '<p style="margin-bottom:6px;">' + item.warnText + '</p>' +
+            '<div style="color:#0f766e; font-weight:600;">실천: ' + item.action + '</div>' +
+          '</div>';
+        div.querySelector(".accordion-head").addEventListener("click", function() { div.classList.toggle("open"); });
         acc.appendChild(div);
       });
     }
 
     function openModal(id) {
-      const item = ITEMS.find(x => x.id === id);
+      const item = ITEMS.find(function(x) { return x.id === id; });
       if (!item) return;
       document.getElementById("modalTitle").textContent = item.warnTitle;
       document.getElementById("modalBody").textContent = item.warnText;
@@ -753,63 +790,84 @@
       const rows = [["번호", "원문 경고 제목", "실천 항목", "원문 경고 문구", "날짜", "상태", "점수"]];
       const targetDates = Object.keys(state.checks).sort();
       if (targetDates.length === 0) targetDates.push(selectedDate);
-      targetDates.forEach(dt => {
-        ITEMS.forEach(item => {
+      targetDates.forEach(function(dt) {
+        ITEMS.forEach(function(item) {
           const val = (state.checks[dt] && state.checks[dt][item.id]) || "";
           rows.push([item.id, item.warnTitle, item.shortTitle, item.warnText, dt, labelOf(val) || "미체크", scoreOf(val)]);
         });
       });
-      const csv = "﻿" + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("
-");
+      const csv = "\uFEFF" + rows.map(function(r) {
+        return r.map(function(c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(",");
+      }).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `9가지_활력기준_체크리스트_${selectedDate}.csv`;
+      a.download = "9가지_활력기준_체크리스트_" + selectedDate + ".csv";
       a.click();
       URL.revokeObjectURL(url);
     }
 
     // Event Bindings
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => { currentTab = btn.dataset.tab; renderAll(); });
+    document.querySelectorAll(".tab-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() { currentTab = btn.dataset.tab; renderAll(); });
     });
-    document.getElementById("btnToggleWarn").addEventListener("click", () => { showWarnings = !showWarnings; renderAll(); });
+    document.getElementById("btnToggleWarn").addEventListener("click", function() { showWarnings = !showWarnings; renderAll(); });
     document.getElementById("btnExportCsv").addEventListener("click", exportCsv);
-    document.getElementById("prevDay").addEventListener("click", () => {
+    document.getElementById("prevDay").addEventListener("click", function() {
       const d = parseDate(selectedDate); d.setDate(d.getDate() - 1); selectedDate = toDateStr(d); selectedMonth = selectedDate.slice(0, 7); renderDaily();
     });
-    document.getElementById("nextDay").addEventListener("click", () => {
+    document.getElementById("nextDay").addEventListener("click", function() {
       const d = parseDate(selectedDate); d.setDate(d.getDate() + 1); selectedDate = toDateStr(d); selectedMonth = selectedDate.slice(0, 7); renderDaily();
     });
-    document.getElementById("goToday").addEventListener("click", () => {
+    document.getElementById("goToday").addEventListener("click", function() {
       selectedDate = toDateStr(new Date()); selectedMonth = selectedDate.slice(0, 7); renderDaily();
     });
-    document.getElementById("dailyMemo").addEventListener("input", e => {
+    document.getElementById("dailyMemo").addEventListener("input", function(e) {
       state.memos[selectedDate] = e.target.value; saveState();
     });
-    document.getElementById("prevWeek").addEventListener("click", () => {
+    document.getElementById("prevWeek").addEventListener("click", function() {
       const d = parseDate(selectedDate); d.setDate(d.getDate() - 7); selectedDate = toDateStr(d); renderWeekly();
     });
-    document.getElementById("nextWeek").addEventListener("click", () => {
+    document.getElementById("nextWeek").addEventListener("click", function() {
       const d = parseDate(selectedDate); d.setDate(d.getDate() + 7); selectedDate = toDateStr(d); renderWeekly();
     });
-    document.getElementById("prevMonth").addEventListener("click", () => {
-      const [y, m] = selectedMonth.split("-").map(Number);
-      const d = new Date(y, m - 2, 1);
-      selectedMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    document.getElementById("prevMonth").addEventListener("click", function() {
+      const ym = selectedMonth.split("-").map(Number);
+      const d = new Date(ym[0], ym[1] - 2, 1);
+      selectedMonth = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
       renderMonthly();
     });
-    document.getElementById("nextMonth").addEventListener("click", () => {
-      const [y, m] = selectedMonth.split("-").map(Number);
-      const d = new Date(y, m, 1);
-      selectedMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    document.getElementById("nextMonth").addEventListener("click", function() {
+      const ym = selectedMonth.split("-").map(Number);
+      const d = new Date(ym[0], ym[1], 1);
+      selectedMonth = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
       renderMonthly();
     });
-    document.getElementById("btnCloseModal").addEventListener("click", () => document.getElementById("infoModal").classList.remove("open"));
-    document.getElementById("infoModal").addEventListener("click", e => {
+    document.getElementById("btnCloseModal").addEventListener("click", function() {
+      document.getElementById("infoModal").classList.remove("open");
+    });
+    document.getElementById("infoModal").addEventListener("click", function(e) {
       if (e.target.id === "infoModal") document.getElementById("infoModal").classList.remove("open");
     });
+
+    // PWA Install Prompt & Service Worker
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", function(e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById("btnInstallPwa");
+      btn.classList.remove("hidden");
+      btn.addEventListener("click", function() {
+        btn.classList.add("hidden");
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.finally(function() { deferredPrompt = null; });
+      });
+    });
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      navigator.serviceWorker.register("sw.js").catch(function() {});
+    }
 
     renderAll();
   </script>
