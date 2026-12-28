@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9가지 활력 기준 체크리스트</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-hover: #0d9488;
+      --primary-soft: #f0fdfa;
+      --o-bg: #dcfce7;
+      --o-text: #166534;
+      --t-bg: #fef3c7;
+      --t-text: #92400e;
+      --x-bg: #fee2e2;
+      --x-text: #991b1b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand h1 { font-size: 1.2rem; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+    .brand p { font-size: 0.8rem; color: var(--muted); }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 16px 0;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .date-nav { display: flex; align-items: center; gap: 8px; }
+    .date-label { font-size: 1rem; font-weight: 800; min-width: 140px; text-align: center; }
+    .progress-wrap { margin-top: 8px; }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .item-title { font-size: 0.98rem; font-weight: 800; color: var(--text); }
+    .item-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-right: 6px;
+    }
+    .item-action { font-size: 0.86rem; color: #334155; margin-top: 4px; }
+    .warning-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-left: 3px solid #94a3b8;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.83rem;
+      color: #475569;
+    }
+    .warning-box strong { color: #1e293b; display: block; margin-bottom: 2px; }
+    .status-group { display: flex; gap: 6px; flex-shrink: 0; }
+    .s-btn {
+      min-width: 44px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .s-btn.active-o { background: var(--o-bg); border-color: #86efac; color: var(--o-text); }
+    .s-btn.active-t { background: var(--t-bg); border-color: #fcd34d; color: var(--t-text); }
+    .s-btn.active-x { background: var(--x-bg); border-color: #fca5a5; color: var(--x-text); }
+    textarea, input[type="text"] {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: var(--text);
+      background: #fff;
+    }
+    textarea:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 620px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 9px 6px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    th { background: #f1f5f9; font-weight: 700; color: #334155; }
+    td.left, th.left { text-align: left; padding-left: 10px; }
+    .cell-btn {
+      width: 34px;
+      height: 32px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .cell-o { background: var(--o-bg); color: var(--o-text); border-color: #86efac; }
+    .cell-t { background: var(--t-bg); color: var(--t-text); border-color: #fcd34d; }
+    .cell-x { background: var(--x-bg); color: var(--x-text); border-color: #fca5a5; }
+    .info-btn {
+      border: none;
+      background: #e2e8f0;
+      color: #334155;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .info-btn:hover { background: var(--primary); color: #fff; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-good { background: var(--o-bg); color: var(--o-text); }
+    .badge-mid { background: var(--t-bg); color: var(--t-text); }
+    .badge-low { background: var(--x-bg); color: var(--x-text); }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15);
+    }
+    .modal h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .modal p { font-size: 0.9rem; color: #334155; margin-bottom: 12px; }
+    .accordion-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .accordion-head {
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: none;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .accordion-body {
+      display: none;
+      padding: 12px 14px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: #475569;
+    }
+    .accordion-item.open .accordion-body { display: block; }
+    .hidden { display: none; }
+    .tfoot-row td { font-weight: 800; background: #f8fafc; }
+    .muted { color: var(--muted); font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>9가지 활력 기준 체크리스트</h1>
+        <p>매일 기록 · 주간/월간 점검 · 원문 경고 문구 수록</p>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" id="btnToggleWarn">경고 문구 접기</button>
+        <button class="btn btn-primary" id="btnExportCsv">CSV 내보내기</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="daily">오늘 체크</button>
+      <button class="tab-btn" data-tab="weekly">주간 표</button>
+      <button class="tab-btn" data-tab="monthly">월간 점검</button>
+    </div>
+
+    <!-- DAILY VIEW -->
+    <section id="view-daily">
+      <div class="card">
+        <div class="toolbar">
+          <div class="date-nav">
+            <button class="btn" id="prevDay">◀</button>
+            <div class="date-label" id="dailyDateLabel"></div>
+            <button class="btn" id="nextDay">▶</button>
+            <button class="btn" id="goToday">오늘</button>
+          </div>
+          <div class="muted">O = 1점 · △ = 0.5점 · X = 0점</div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="dailyScoreText">오늘 점수: 0 / 9점</span>
+            <span id="dailyPercentText">달성률 0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="dailyProgressFill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="dailyItemsList"></div>
+
+      <div class="card">
+        <div style="font-weight:700; font-size:0.9rem; margin-bottom:6px;">오늘의 한 줄 메모</div>
+        <textarea id="dailyMemo" rows="2" placeholder="오늘 잘 지킨 점이나 내일 보완할 점을 간단히 남겨보세요."></textarea>
+      </div>
+    </section>
+
+    <!-- WEEKLY VIEW -->
+    <section id="view-weekly" class="hidden">
+      <div class="card">
+        <div class="toolbar">
+          <div class="date-nav">
+            <button class="btn" id="prevWeek">◀ 이전 주</button>
+            <div class="date-label" id="weeklyRangeLabel" style="min-width:190px;"></div>
+            <button class="btn" id="nextWeek">다음 주 ▶</button>
+          </div>
+          <div class="muted">셀 클릭: 미체크 → O → △ → X</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="left" style="min-width:180px;">실천 기준 (ⓘ 원문)</th>
+                <th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th><th>일</th>
+                <th>주간 합계</th>
+              </tr>
+            </thead>
+            <tbody id="weeklyTableBody"></tbody>
+            <tfoot id="weeklyTableFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MONTHLY VIEW -->
+    <section id="view-monthly" class="hidden">
+      <div class="card">
+        <div class="toolbar">
+          <div class="date-nav">
+            <button class="btn" id="prevMonth">◀</button>
+            <div class="date-label" id="monthlyLabel"></div>
+            <button class="btn" id="nextMonth">▶</button>
+          </div>
+          <div id="monthlyGuideBadge"></div>
+        </div>
+        <div class="progress-wrap" style="margin-bottom:14px;">
+          <div class="progress-meta">
+            <span id="monthlyScoreText">월간 총점: 0 / 0점</span>
+            <span id="monthlyPercentText">달성률 0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="monthlyProgressFill" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="left" style="min-width:170px;">실천 항목</th>
+                <th>1주</th><th>2주</th><th>3주</th><th>4주</th><th>5주</th>
+                <th>합계</th><th>달성률</th>
+                <th class="left" style="min-width:180px;">한 줄 회고</th>
+              </tr>
+            </thead>
+            <tbody id="monthlyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1rem; margin-bottom:10px;">9가지 원문 경고 기준 모아보기</h3>
+        <div id="warningAccordion"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal">
+      <h3 id="modalTitle"></h3>
+      <p id="modalBody"></p>
+      <div style="font-size:0.84rem; color:#0f766e; background:#f0fdfa; padding:10px; border-radius:8px; margin-bottom:14px;">
+        <strong>오늘의 실천 목표:</strong> <span id="modalAction"></span>
+      </div>
+      <div style="text-align:right;">
+        <button class="btn btn-primary" id="btnCloseModal">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      {
+        id: 1,
+        warnTitle: "1. 고립과 삶의 목적 상실",
+        shortTitle: "삶의 목적과 연결",
+        action: "내가 쓸모 있다고 느끼는 작은 역할·기여 1가지 실천",
+        warnText: "스스로 쓸모 있는 존재라고 느끼지 못하는 순간, 뇌는 생존 스위치를 끄기 시작합니다. '정신적 은퇴'는 신체의 어떤 장기가 노화되거나 고장 나기 훨씬 전부터 우리 몸을 먼저 무너뜨립니다."
+      },
+      {
+        id: 2,
+        warnTitle: "2. 정신적 무활동으로 인한 뇌 위축",
+        shortTitle: "인지적 도전",
+        action: "숏폼·자극적 콘텐츠를 줄이고, 깊이 생각·고민하는 시간 30분 이상",
+        warnText: "자극적이고 무의미한 콘텐츠만 소비하는 습관은 뇌의 신경 가소성을 마비시킵니다. 깊이 생각하고 고민하는 인지적 도전이 사라지면, 뇌는 스스로 퇴화하며 쪼그라듭니다."
+      },
+      {
+        id: 3,
+        warnTitle: "3. 근육을 쓰지 않는 만성 좌식 생활",
+        shortTitle: "근육 사용 (탈좌식)",
+        action: "1시간마다 일어나 스트레칭 + 근력·걷기 운동 실천",
+        warnText: "근육이 빠지는 현상(근감소증)은 몸에 "이제 더 이상 뼈조차 지탱할 필요가 없다"는 위험 신호를 보내는 것과 같습니다. 움직임을 멈춘 몸은 결국 빠르게 녹슬고 무너집니다."
+      },
+      {
+        id: 4,
+        warnTitle: "4. 자연과의 단절",
+        shortTitle: "햇빛과 생체 리듬",
+        action: "낮 시간 야외에서 자연광(햇빛) 15~20분 이상 쬐기",
+        warnText: "햇빛 없이 인공조명 아래에서만 생활하면 필수적인 비타민 D 합성이 차단됩니다. 이로 인해 몸의 기본 생체 리듬(일주기 리듬)이 깨지면서 호르몬과 내분비계 균형까지 무너지게 됩니다."
+      },
+      {
+        id: 5,
+        warnTitle: "5. 원한과 해로운 감정적 관계",
+        shortTitle: "감정 정화 및 관계",
+        action: "원한·긴장·부정적 감정을 쌓아두지 않고 흘려보내기(명상·감사·대화)",
+        warnText: "풀리지 않고 쌓인 부정적 감정은 우리 몸을 끊임없는 긴장과 경계 상태에 가둡니다. 이로 인해 장내 미생물 균형이 무너지고 만성 염증 수치가 치솟으며 신체 노화를 가속화합니다."
+      },
+      {
+        id: 6,
+        warnTitle: "6. 소리 없는 세포 탈수",
+        shortTitle: "순수한 수분 섭취",
+        action: "당분 음료 대신 순수한 물로 갈증 해소 (충분한 수분 섭취)",
+        warnText: "목마름을 배고픔으로 착각해 음식을 찾거나, 순수한 물 대신 당분이 든 음료로 갈증을 달래는 습관은 세포를 서서히 메마르게 합니다. 이러한 만성적인 세포 탈수는 신장 기능을 손상시키고 신체 조직의 탄력을 급격히 떨어뜨립니다."
+      },
+      {
+        id: 7,
+        warnTitle: "7. 배움을 멈추는 '지적 자살'",
+        shortTitle: "새로운 지식·기술 학습",
+        action: "낯설고 새로운 지식·기술 1가지 배우고 익히기 (독서·학습 등)",
+        warnText: "새로운 지식을 배우고 익히기를 멈추는 순간, 뇌 속 신경세포를 잇는 시냅스 생성도 함께 멈춥니다. 뇌가 나이를 먹지 않고 계속 살아 움직이려면 낯설고 새로운 자극이 주는 건강한 긴장감이 반드시 필요합니다."
+      },
+      {
+        id: 8,
+        warnTitle: "8. 증상만 덮는 화학 약물 남용",
+        shortTitle: "근본 생활 습관 관리",
+        action: "불편한 증상을 약으로 덮기 전, 식단·수면·휴식 등 생활 습관 먼저 점검",
+        warnText: "생활 습관이라는 근본 원인을 고치는 대신, 당장 나타나는 불편한 증상만 임시방편으로 억누르기 위해 약에 의존하면 간과 신장에 심각한 과부하가 걸립니다. 이 과정이 반복되면 몸속 해독 기능이 무너지고 전신에 독성이 쌓이게 됩니다."
+      },
+      {
+        id: 9,
+        warnTitle: "9. 세상에 대한 경이로움과 호기심의 상실",
+        shortTitle: "경이로움과 호기심",
+        action: "냉소적 태도 대신 사소한 일상에서 놀라움·감사·호기심 1가지 발견",
+        warnText: "모든 것을 다 안다는 듯한 냉소주의와 비관적인 태도는 뇌를 젊게 유지해 주는 건강한 도파민 수용체를 차단합니다. 사소한 일상에서도 놀라움과 호기심을 느끼는 감각을 잃는 순간, 정신적 노화는 급격히 빨라집니다."
+      }
+    ];
+
+    const STORAGE_KEY = "vitality_checklist_v2";
+    let state = loadState();
+    let currentTab = "daily";
+    let showWarnings = true;
+    let selectedDate = toDateStr(new Date());
+    let selectedMonth = selectedDate.slice(0, 7);
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { checks: {}, memos: {}, monthlyNotes: {} };
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function toDateStr(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+    function parseDate(str) {
+      const [y, m, d] = str.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+    function scoreOf(val) {
+      if (val === "O") return 1;
+      if (val === "T") return 0.5;
+      return 0;
+    }
+    function labelOf(val) {
+      if (val === "O") return "O";
+      if (val === "T") return "△";
+      if (val === "X") return "X";
+      return "";
+    }
+    function getWeekStart(dateStr) {
+      const d = parseDate(dateStr);
+      const day = d.getDay();
+      const diff = day === 0 ? -6 : 1 - day;
+      d.setDate(d.getDate() + diff);
+      return d;
+    }
+
+    function renderAll() {
+      document.getElementById("view-daily").classList.toggle("hidden", currentTab !== "daily");
+      document.getElementById("view-weekly").classList.toggle("hidden", currentTab !== "weekly");
+      document.getElementById("view-monthly").classList.toggle("hidden", currentTab !== "monthly");
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === currentTab));
+      document.getElementById("btnToggleWarn").textContent = showWarnings ? "경고 문구 접기" : "경고 문구 펼치기";
+      if (currentTab === "daily") renderDaily();
+      if (currentTab === "weekly") renderWeekly();
+      if (currentTab === "monthly") renderMonthly();
+    }
+
+    function renderDaily() {
+      const d = parseDate(selectedDate);
+      const days = ["일","월","화","수","목","금","토"];
+      document.getElementById("dailyDateLabel").textContent = `${selectedDate} (${days[d.getDay()]})`;
+
+      const dayData = state.checks[selectedDate] || {};
+      let total = 0;
+      const list = document.getElementById("dailyItemsList");
+      list.innerHTML = "";
+
+      ITEMS.forEach(item => {
+        const val = dayData[item.id] || "";
+        total += scoreOf(val);
+        const card = document.createElement("div");
+        card.className = "item-card";
+        card.innerHTML = `
+          <div class="item-top">
+            <div style="flex:1; min-width:220px;">
+              <div class="item-title"><span class="item-num">${item.id}</span>${item.shortTitle}</div>
+              <div class="item-action">실천: ${item.action}</div>
+            </div>
+            <div class="status-group">
+              <button class="s-btn ${val==="O"?"active-o":""}" data-id="${item.id}" data-val="O">O</button>
+              <button class="s-btn ${val==="T"?"active-t":""}" data-id="${item.id}" data-val="T">△</button>
+              <button class="s-btn ${val==="X"?"active-x":""}" data-id="${item.id}" data-val="X">X</button>
+            </div>
+          </div>
+          ${showWarnings ? `<div class="warning-box"><strong>${item.warnTitle}</strong>${item.warnText}</div>` : ""}
+        `;
+        list.appendChild(card);
+      });
+
+      list.querySelectorAll(".s-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          const val = btn.dataset.val;
+          if (!state.checks[selectedDate]) state.checks[selectedDate] = {};
+          state.checks[selectedDate][id] = state.checks[selectedDate][id] === val ? "" : val;
+          saveState();
+          renderDaily();
+        });
+      });
+
+      const pct = Math.round((total / 9) * 100);
+      document.getElementById("dailyScoreText").textContent = `오늘 점수: ${total} / 9점`;
+      document.getElementById("dailyPercentText").textContent = `달성률 ${pct}%`;
+      document.getElementById("dailyProgressFill").style.width = `${pct}%`;
+      document.getElementById("dailyMemo").value = state.memos[selectedDate] || "";
+    }
+
+    function renderWeekly() {
+      const start = getWeekStart(selectedDate);
+      const dates = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(start);
+        d.setDate(start.getDate() + i);
+        dates.push(toDateStr(d));
+      }
+      document.getElementById("weeklyRangeLabel").textContent = `${dates[0].slice(5)} ~ ${dates[6].slice(5)}`;
+
+      const tbody = document.getElementById("weeklyTableBody");
+      tbody.innerHTML = "";
+      const dayTotals = [0,0,0,0,0,0,0];
+      let grandTotal = 0;
+
+      ITEMS.forEach(item => {
+        const tr = document.createElement("tr");
+        let rowSum = 0;
+        let tds = `<td class="left"><strong>${item.id}. ${item.shortTitle}</strong><button class="info-btn" data-info="${item.id}" title="원문 경고 보기">i</button></td>`;
+        dates.forEach((dt, idx) => {
+          const val = (state.checks[dt] && state.checks[dt][item.id]) || "";
+          const sc = scoreOf(val);
+          rowSum += sc;
+          dayTotals[idx] += sc;
+          const cls = val === "O" ? "cell-o" : val === "T" ? "cell-t" : val === "X" ? "cell-x" : "";
+          tds += `<td><button class="cell-btn ${cls}" data-dt="${dt}" data-id="${item.id}">${labelOf(val)}</button></td>`;
+        });
+        grandTotal += rowSum;
+        tds += `<td><strong>${rowSum} / 7</strong></td>`;
+        tr.innerHTML = tds;
+        tbody.appendChild(tr);
+      });
+
+      const tfoot = document.getElementById("weeklyTableFoot");
+      tfoot.innerHTML = `<tr class="tfoot-row"><td class="left">요일별 합계</td>${dayTotals.map(t => `<td>${t}</td>`).join("")}<td>${grandTotal} / 63</td></tr>`;
+
+      tbody.querySelectorAll(".cell-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const dt = btn.dataset.dt;
+          const id = btn.dataset.id;
+          if (!state.checks[dt]) state.checks[dt] = {};
+          const cur = state.checks[dt][id] || "";
+          const next = cur === "" ? "O" : cur === "O" ? "T" : cur === "T" ? "X" : "";
+          state.checks[dt][id] = next;
+          saveState();
+          renderWeekly();
+        });
+      });
+
+      tbody.querySelectorAll(".info-btn").forEach(btn => {
+        btn.addEventListener("click", () => openModal(Number(btn.dataset.info)));
+      });
+    }
+
+    function renderMonthly() {
+      const [y, m] = selectedMonth.split("-").map(Number);
+      const daysInMonth = new Date(y, m, 0).getDate();
+      document.getElementById("monthlyLabel").textContent = `${y}년 ${m}월`;
+
+      const tbody = document.getElementById("monthlyTableBody");
+      tbody.innerHTML = "";
+      let grandTotal = 0;
+      const maxTotal = daysInMonth * 9;
+
+      ITEMS.forEach(item => {
+        const weeks = [0,0,0,0,0];
+        let sum = 0;
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dt = `${selectedMonth}-${String(day).padStart(2, "0")}`;
+          const val = (state.checks[dt] && state.checks[dt][item.id]) || "";
+          const sc = scoreOf(val);
+          const wIdx = Math.min(4, Math.floor((day - 1) / 7));
+          weeks[wIdx] += sc;
+          sum += sc;
+        }
+        grandTotal += sum;
+        const pct = Math.round((sum / daysInMonth) * 100);
+        const noteKey = `${selectedMonth}_${item.id}`;
+        const noteVal = state.monthlyNotes[noteKey] || "";
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="left"><strong>${item.id}. ${item.shortTitle}</strong></td>
+          <td>${weeks[0]}</td><td>${weeks[1]}</td><td>${weeks[2]}</td><td>${weeks[3]}</td><td>${weeks[4]}</td>
+          <td><strong>${sum}</strong></td>
+          <td>${pct}%</td>
+          <td class="left"><input type="text" data-note="${noteKey}" value="${noteVal.replace(/"/g, '&quot;')}" placeholder="한 줄 회고..." /></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll("input[data-note]").forEach(inp => {
+        inp.addEventListener("input", () => {
+          state.monthlyNotes[inp.dataset.note] = inp.value;
+          saveState();
+        });
+      });
+
+      const pct = maxTotal ? Math.round((grandTotal / maxTotal) * 100) : 0;
+      document.getElementById("monthlyScoreText").textContent = `월간 총점: ${grandTotal} / ${maxTotal}점`;
+      document.getElementById("monthlyPercentText").textContent = `달성률 ${pct}%`;
+      document.getElementById("monthlyProgressFill").style.width = `${pct}%`;
+
+      const badge = document.getElementById("monthlyGuideBadge");
+      if (pct >= 80) badge.innerHTML = `<span class="badge badge-good">우수 (활력 유지 탁월)</span>`;
+      else if (pct >= 50) badge.innerHTML = `<span class="badge badge-mid">양호 (하위 1~2개 집중)</span>`;
+      else badge.innerHTML = `<span class="badge badge-low">집중 회복 필요 (3·4·6번 우선)</span>`;
+
+      const acc = document.getElementById("warningAccordion");
+      acc.innerHTML = "";
+      ITEMS.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "accordion-item";
+        div.innerHTML = `
+          <button class="accordion-head"><span>${item.warnTitle}</span><span>▼</span></button>
+          <div class="accordion-body">
+            <p style="margin-bottom:6px;">${item.warnText}</p>
+            <div style="color:#0f766e; font-weight:600;">실천: ${item.action}</div>
+          </div>
+        `;
+        div.querySelector(".accordion-head").addEventListener("click", () => div.classList.toggle("open"));
+        acc.appendChild(div);
+      });
+    }
+
+    function openModal(id) {
+      const item = ITEMS.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("modalTitle").textContent = item.warnTitle;
+      document.getElementById("modalBody").textContent = item.warnText;
+      document.getElementById("modalAction").textContent = item.action;
+      document.getElementById("infoModal").classList.add("open");
+    }
+
+    function exportCsv() {
+      const rows = [["번호", "원문 경고 제목", "실천 항목", "원문 경고 문구", "날짜", "상태", "점수"]];
+      const targetDates = Object.keys(state.checks).sort();
+      if (targetDates.length === 0) targetDates.push(selectedDate);
+      targetDates.forEach(dt => {
+        ITEMS.forEach(item => {
+          const val = (state.checks[dt] && state.checks[dt][item.id]) || "";
+          rows.push([item.id, item.warnTitle, item.shortTitle, item.warnText, dt, labelOf(val) || "미체크", scoreOf(val)]);
+        });
+      });
+      const csv = "﻿" + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("
+");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `9가지_활력기준_체크리스트_${selectedDate}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Event Bindings
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => { currentTab = btn.dataset.tab; renderAll(); });
+    });
+    document.getElementById("btnToggleWarn").addEventListener("click", () => { showWarnings = !showWarnings; renderAll(); });
+    document.getElementById("btnExportCsv").addEventListener("click", exportCsv);
+    document.getElementById("prevDay").addEventListener("click", () => {
+      const d = parseDate(selectedDate); d.setDate(d.getDate() - 1); selectedDate = toDateStr(d); selectedMonth = selectedDate.slice(0, 7); renderDaily();
+    });
+    document.getElementById("nextDay").addEventListener("click", () => {
+      const d = parseDate(selectedDate); d.setDate(d.getDate() + 1); selectedDate = toDateStr(d); selectedMonth = selectedDate.slice(0, 7); renderDaily();
+    });
+    document.getElementById("goToday").addEventListener("click", () => {
+      selectedDate = toDateStr(new Date()); selectedMonth = selectedDate.slice(0, 7); renderDaily();
+    });
+    document.getElementById("dailyMemo").addEventListener("input", e => {
+      state.memos[selectedDate] = e.target.value; saveState();
+    });
+    document.getElementById("prevWeek").addEventListener("click", () => {
+      const d = parseDate(selectedDate); d.setDate(d.getDate() - 7); selectedDate = toDateStr(d); renderWeekly();
+    });
+    document.getElementById("nextWeek").addEventListener("click", () => {
+      const d = parseDate(selectedDate); d.setDate(d.getDate() + 7); selectedDate = toDateStr(d); renderWeekly();
+    });
+    document.getElementById("prevMonth").addEventListener("click", () => {
+      const [y, m] = selectedMonth.split("-").map(Number);
+      const d = new Date(y, m - 2, 1);
+      selectedMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+      renderMonthly();
+    });
+    document.getElementById("nextMonth").addEventListener("click", () => {
+      const [y, m] = selectedMonth.split("-").map(Number);
+      const d = new Date(y, m, 1);
+      selectedMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+      renderMonthly();
+    });
+    document.getElementById("btnCloseModal").addEventListener("click", () => document.getElementById("infoModal").classList.remove("open"));
+    document.getElementById("infoModal").addEventListener("click", e => {
+      if (e.target.id === "infoModal") document.getElementById("infoModal").classList.remove("open");
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
